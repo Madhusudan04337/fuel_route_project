@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FuelRoute | Optimal Fuel Planning{% endblock %}</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            500: '#64748b',
+                            600: '#475569',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+    <style>
+        /* Hamburger Menu Toggle logic for pure CSS approach */
+        #menu-toggle:checked ~ #menu {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-brand-50 text-brand-900 flex flex-col min-h-screen font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-white border-b border-brand-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="{% url 'index' %}" class="text-xl font-bold text-brand-900 flex items-center gap-2">
+                        <span class="text-2xl">⛽</span> FuelRoute
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="{% url 'index' %}" class="text-brand-600 hover:text-brand-900 font-medium transition-colors">Plan Route</a>
+                    <a href="/api/route/?start=Chicago, IL&end=Houston, TX" target="_blank" class="text-brand-600 hover:text-brand-900 font-medium transition-colors">API Example</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <label for="menu-toggle" class="cursor-pointer p-2 text-brand-600 hover:text-brand-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <input type="checkbox" id="menu-toggle" class="hidden">
+        <div id="menu" class="hidden md:hidden bg-white border-t border-brand-100">
+            <div class="px-4 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="{% url 'index' %}" class="block px-3 py-2 rounded-md text-base font-medium text-brand-600 hover:bg-brand-100">Plan Route</a>
+                <a href="/api/route/?start=Chicago, IL&end=Houston, TX" target="_blank" class="block px-3 py-2 rounded-md text-base font-medium text-brand-600 hover:bg-brand-100">API Example</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 py-8 w-full">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-brand-100 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-brand-500 text-sm">
+                FuelRoute — Django 5.0 | 10 MPG assumed | 500mi max vehicle range
+            </p>
+            <p class="text-brand-100 text-[10px] mt-2">© 2026 FuelRoute API. Data via OPIS & OSM.</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Custom JS -->
+    <script src="{% static 'js/app.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
